@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Signup</title>
+
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #001f4d; /* Dark Blue background */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .form-container {
+        background-color: #003366; /* Slightly lighter dark blue for the form */
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 20px rgba(0,0,0,0.5);
+        width: 300px;
+        text-align: center;
+    }
+    h2 {
+        color: #ffffff; /* White heading for contrast */
+        margin-bottom: 20px;
+    }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+    .btn-login {
+        width: 100%;
+        padding: 10px;
+        background-color: #004080; /* Blue button */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    .btn-google {
+        width: 100%;
+        padding: 10px;
+        background-color: #d9534f; /* Google red */
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+    p {
+        color: #ffffff;
+        margin-top: 10px;
+    }
+    a {
+        color: #00ccff; /* Bright blue links */
+        font-weight: bold;
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+    .hidden {
+        display: none;
+    }
+</style>
+
+</head>
+<body>
+
+<!-- Login Form -->
+<div class="form-container" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="loginEmail" placeholder="Email or Username">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button class="btn-login" onclick="login()">Login</button>
+    <p>New here? <a href="#" onclick="toggleForms()">Create Account</a></p>
+</div>
+<!-- Signup Form -->
+<div class="form-container hidden" id="signupForm">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <input type="text" id="signupPhone" placeholder="Phone Number">
+    <button class="btn-login" onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="toggleForms()">Login</a></p>
+</div>
+
+<script>
+function toggleForms() {
+    document.getElementById('loginForm').classList.toggle('hidden');
+    document.getElementById('signupForm').classList.toggle('hidden');
+}
+
+// Example localStorage login/signup
+function signup() {
+    const name = document.getElementById('signupName').value;
+    const email = document.getElementById('signupEmail').value;
+    const password = document.getElementById('signupPassword').value;
+    const phone = document.getElementById('signupPhone').value;
+
+    if(name && email && password && phone){
+        localStorage.setItem('user', JSON.stringify({name, email, password, phone}));
+        alert('Sign Up Successful! Now login.');
+        toggleForms();
+    } else {
+        alert('Please fill all fields!');
+    }
+}
+
+function login() {
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const user = JSON.parse(localStorage.getItem('user'));
+
+    if(user && email === user.email && password === user.password){
+        alert('Login Successful!');
+    } else {
+        alert('Invalid Email or Password');
+    }
+}
+</script>
+
+
+</body>
+</html>
